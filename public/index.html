@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asm Anantham Supermarket — GROCERY · GIFTS · TOYS · FANCY · BAGS · HOUSEHOLDS</title>
+  <meta name="description" content="Shop online at Anantham Supermarket (Asm). Express local home delivery for fresh groceries, toys, fancy goods, gifts, covering bags, and household essentials. Easy login and order tracking.">
+  <meta name="keywords" content="Asm, Anantham Supermarket, online grocery, gifts, toys, fancy items, covering bags, households, local delivery, UPI payment, cash on delivery">
+  <meta name="theme-color" content="#dc2626">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Asm Anantham Supermarket — One-Stop Superstore">
+  <meta property="og:description" content="Fresh groceries, thoughtful gifts, toys, covering bags, fancy goods and households delivered to your doorstep.">
+  <meta property="og:image" content="images/asm_logo.png">
+  <meta property="og:type" content="website">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- TOP ANNOUNCEMENT BAR (Red Gradient) -->
+  <div class="topbar">
+    <div class="container topbar-content">
+      <div>
+        <span class="topbar-badge">LOCAL EXPRESS</span>
+        <span>⚡ Superfast Delivery across local areas! FREE home delivery on orders over ₹499</span>
+      </div>
+      <div class="topbar-right">
+        <a href="tel:+919876543210" class="topbar-link">
+          <span>📞</span> +91 98765 43210
+        </a>
+        <a href="#storeLocation" class="topbar-link">
+          <span>📍</span> Open Daily: 7:00 AM - 10:00 PM
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <div class="nav-row">
+        <!-- Logo / Brand with Official Anantham Supermarket Logo -->
+        <a href="#" class="brand">
+          <img src="images/anantham_logo.png" alt="Asm Anantham Supermarket — All your needs at one stop" class="brand-full-logo">
+          <div class="brand-badge-tagline">
+            GROCERY · GIFTS · TOYS · FANCY · BAGS · HOUSEHOLDS
+          </div>
+        </a>
+
+        <!-- Live Product Search -->
+        <div class="search-bar-wrapper">
+          <span class="search-icon">🔍</span>
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="search-input" 
+            placeholder="Search basmati rice, toys, bags, gifts, frying pans..."
+            aria-label="Search products"
+          >
+        </div>
+
+        <!-- Header Actions: Auth, Admin, Cart -->
+        <div class="header-actions">
+          <!-- Login / Profile Button -->
+          <button class="btn-auth-trigger" id="btnAuthOpen" aria-label="User Account">
+            <span>👤</span>
+            <span>Login</span>
+          </button>
+
+          <!-- Logout Button (shown only when logged in) -->
+          <button class="btn-auth-trigger" id="btnLogout" aria-label="Logout" style="display:none;">
+            <span>🚪</span>
+            <span>Logout</span>
+          </button>
+
+          <!-- Admin Portal Trigger Button (hidden unless the server says this session is an admin) -->
+          <button class="btn-admin-portal" id="btnAdminPortal" aria-label="Admin Dashboard" style="display:none; position:relative;">
+            <span>⚙️</span>
+            <span>Admin</span>
+            <span id="adminNotifyBadge" class="admin-notify-badge" style="display:none;">0</span>
+          </button>
+
+          <!-- Shopping Basket Button -->
+          <button class="btn-cart-trigger" id="btnCartOpen" aria-label="View Shopping Basket">
+            <span>🛒</span>
+            <span>Basket</span>
+            <span class="cart-counter">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Subnav Quick Bar -->
+    <nav class="category-subnav">
+      <div class="container">
+        <ul class="subnav-list">
+          <li><button class="subnav-btn active" data-cat="all">✨ All Departments</button></li>
+          <li><button class="subnav-btn" data-cat="grocery">🍚 Grocery & Staples</button></li>
+          <li><button class="subnav-btn" data-cat="gifts">🎁 Gifts & Hampers</button></li>
+          <li><button class="subnav-btn" data-cat="toys">🧸 Toys & Games</button></li>
+          <li><button class="subnav-btn" data-cat="fancy">✨ Fancy & Cosmetics</button></li>
+          <li><button class="subnav-btn" data-cat="bags">🎒 Covering Bags</button></li>
+          <li><button class="subnav-btn" data-cat="households">🧹 Households & Kitchen</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <img src="images/hero_banner.jpg" alt="Anantham Supermarket Variety Products" class="hero-image-bg">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <div class="hero-badge">⭐ Welcome to Anantham Supermarket (Asm)</div>
+            <h2 class="hero-title">Fresh Everyday, Gifts Every Way, <span>Quality Always.</span></h2>
+            <p class="hero-subtitle">
+              Your trusted community superstore for daily groceries, festive gifts, children's toys, fashionable fancy items, durable covering bags, and household utilities!
+            </p>
+            <div class="hero-pills">
+              <span class="hero-pill">🍚 Daily Staples</span>
+              <span class="hero-pill">🎁 Gift Hampers</span>
+              <span class="hero-pill">🧸 Non-Toxic Toys</span>
+              <span class="hero-pill">✨ Fancy Accessories</span>
+              <span class="hero-pill">🎒 School & Travel Bags</span>
+              <span class="hero-pill">🧹 Kitchen Essentials</span>
+            </div>
+            <div class="hero-actions">
+              <a href="#productsSection" class="btn-primary">
+                <span>Shop Catalog</span>
+                <span>➔</span>
+              </a>
+              <a href="https://wa.me/919876543210?text=Hello%20Anantham%20Supermarket!%20I%20would%20like%20to%20place%20an%20order." target="_blank" class="btn-secondary">
+                <span>💬 Quick WhatsApp Order</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOCAL DELIVERY RIBBON -->
+        <div class="delivery-ribbon" id="deliveryCheckSection">
+          <div class="ribbon-item">
+            <div class="ribbon-icon">⚡</div>
+            <div>
+              <strong>Express Local Delivery</strong>
+              <span>Fast 1 - 2 hours doorstep dispatch</span>
+            </div>
+          </div>
+
+          <div class="ribbon-item">
+            <div class="ribbon-icon">💳</div>
+            <div>
+              <strong>Simple Payment</strong>
+              <span>Cash on Delivery — pay when your order arrives</span>
+            </div>
+          </div>
+
+          <div class="ribbon-item">
+            <div class="ribbon-icon">📍</div>
+            <div>
+              <strong>Check Pincode Service</strong>
+              <div class="ribbon-pincode" style="margin-top: 0.35rem;">
+                <input type="text" id="pincodeInput" placeholder="Enter Pincode (e.g. 612602)" maxlength="6">
+                <button id="btnCheckPincode">Check</button>
+              </div>
+              <div id="pincodeResult" style="margin-top:0.35rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 CORE CATEGORIES WITH REALISTIC PHOTOS -->
+    <section class="section" id="categoriesSection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Featured Departments</span>
+            <h2 class="section-title">Explore Our 6 Specialized Categories</h2>
+            <p class="section-subtitle">Wholesale-direct value and handpicked genuine quality across every aisle.</p>
+          </div>
+        </div>
+
+        <div class="categories-grid">
+          <!-- 1. Grocery -->
+          <div class="category-card" onclick="filterByCategory('grocery')">
+            <div class="category-photo-wrapper">
+              <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80" alt="Grocery" class="category-photo-img" loading="lazy">
+            </div>
+            <h3>Grocery</h3>
+            <p>Rice, dals, oils, spices & dry fruits</p>
+          </div>
+
+          <!-- 2. Gifts -->
+          <div class="category-card" onclick="filterByCategory('gifts')">
+            <div class="category-photo-wrapper">
+              <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=400&q=80" alt="Gifts" class="category-photo-img" loading="lazy">
+            </div>
+            <h3>Gifts</h3>
+            <p>Brass diyas, sweet boxes, candle sets</p>
+          </div>
+
+          <!-- 3. Toys -->
+          <div class="category-card" onclick="filterByCategory('toys')">
+            <div class="category-photo-wrapper">
+              <img src="https://images.unsplash.com/photo-1558060370-d644479cb6f7?auto=format&fit=crop&w=400&q=80" alt="Toys" class="category-photo-img" loading="lazy">
+            </div>
+            <h3>Toys</h3>
+            <p>Educational blocks, RC cars, plush bears</p>
+          </div>
+
+          <!-- 4. Fancy -->
+          <div class="category-card" onclick="filterByCategory('fancy')">
+            <div class="category-photo-wrapper">
+              <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=400&q=80" alt="Fancy Items" class="category-photo-img" loading="lazy">
+            </div>
+            <h3>Fancy Items</h3>
+            <p>Crystal jewelry, watches, lipsticks</p>
+          </div>
+
+          <!-- 5. Covering Bags -->
+          <div class="category-card" onclick="filterByCategory('bags')">
+            <div class="category-photo-wrapper">
+              <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=400&q=80" alt="Covering Bags" class="category-photo-img" loading="lazy">
+            </div>
+            <h3>Covering Bags</h3>
+            <p>Laptop bags, eco jute totes, lunch bags</p>
+          </div>
+
+          <!-- 6. Households -->
+          <div class="category-card" onclick="filterByCategory('households')">
+            <div class="category-photo-wrapper">
+              <img src="https://images.unsplash.com/photo-1584990347449-389f417f7d37?auto=format&fit=crop&w=400&q=80" alt="Households" class="category-photo-img" loading="lazy">
+            </div>
+            <h3>Households</h3>
+            <p>Spin mops, steel flasks, airtight jar sets</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIMITED TIME MEGA DEALS: flash-sale strip (distinct from the hero banner) -->
+    <section class="container">
+      <div class="flash-deal" id="flashDeal">
+        <div class="flash-head">
+          <div class="flash-title-group">
+            <span class="flash-bolt" aria-hidden="true">⚡</span>
+            <div>
+              <span class="flash-eyebrow">Limited Time Mega Deals</span>
+              <h2 class="flash-title">Today's Top Savings</h2>
+              <p class="flash-sub">Biggest price drops in the store, refreshed every day at midnight.</p>
+            </div>
+          </div>
+          <div class="flash-timer" aria-label="Time left for today's deals">
+            <span class="flash-timer-label">Ends in</span>
+            <div class="flash-timer-digits">
+              <span class="flash-digit"><b id="cdHours">00</b><small>HRS</small></span>
+              <span class="flash-colon">:</span>
+              <span class="flash-digit"><b id="cdMins">00</b><small>MIN</small></span>
+              <span class="flash-colon">:</span>
+              <span class="flash-digit"><b id="cdSecs">00</b><small>SEC</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-track" id="flashDealGrid">
+          <!-- filled by renderDeals() from the live product catalog -->
+        </div>
+
+        <div class="flash-foot">
+          <a href="#productsSection" class="flash-cta">
+            <span>See all products</span>
+            <span>➔</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS SHOWCASE -->
+    <section class="section" id="productsSection" style="background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Fresh & Best Selling</span>
+            <h2 class="section-title">Storefront Products Catalog</h2>
+            <p class="section-subtitle">Real-time inventory managed directly by our supermarket staff.</p>
+          </div>
+        </div>
+
+        <!-- Filter Pill Tabs -->
+        <div class="filter-tabs">
+          <button class="filter-pill active" data-cat="all">All Departments</button>
+          <button class="filter-pill" data-cat="grocery">🍚 Grocery</button>
+          <button class="filter-pill" data-cat="gifts">🎁 Gifts</button>
+          <button class="filter-pill" data-cat="toys">🧸 Toys</button>
+          <button class="filter-pill" data-cat="fancy">✨ Fancy Items</button>
+          <button class="filter-pill" data-cat="bags">🎒 Covering Bags</button>
+          <button class="filter-pill" data-cat="households">🧹 Households</button>
+        </div>
+
+        <!-- Dynamic Product Grid -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Injected dynamically by app.js with REALISTIC IMAGES -->
+        </div>
+      </div>
+    </section>
+
+    <!-- WHATSAPP QUICK ORDER BANNER -->
+    <section class="container">
+      <div class="whatsapp-banner">
+        <div class="whatsapp-info">
+          <h2>Prefer Ordering Directly On WhatsApp? 💬</h2>
+          <p>Don't want to browse through the site? Simply snap a photo of your handwritten grocery/gift list or type what you need. Our team will pack and send it over!</p>
+        </div>
+        <a href="https://wa.me/919876543210?text=Hi%20Anantham%20Supermarket!%20Here%20is%20my%20order%20list:%0A" target="_blank" class="btn-whatsapp-direct">
+          <span>💬 Chat & Order on WhatsApp</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE ANANTHAM SUPERMARKET -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" style="text-align: center; justify-content: center;">
+          <div>
+            <span class="section-tag">Quality & Trust</span>
+            <h2 class="section-title">Why Shoppers Trust Anantham Supermarket (Asm)</h2>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-box">
+            <div class="feature-icon-circle">🌿</div>
+            <h3>100% Genuine & Fresh</h3>
+            <p>Direct farm sourcing for grains and groceries, and verified quality brands for fancy & households.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon-circle">⚡</div>
+            <h3>Local Neighborhood Delivery</h3>
+            <p>Dedicated riders deliver orders quickly right to your flat or doorstep in under 2 hours.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon-circle">💰</div>
+            <h3>Transparent Low Prices</h3>
+            <p>Save money on daily essentials with supermarket discount pricing and zero hidden markups.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon-circle">🛡️</div>
+            <h3>Cash on Delivery</h3>
+            <p>Pay cash directly to the delivery agent upon arrival - simple and secure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORE DETAILS & LOCATION -->
+    <section class="store-section" id="storeLocation">
+      <div class="container">
+        <div class="store-grid">
+          <div>
+            <span class="section-tag">Visit In-Person</span>
+            <h2 class="section-title">Anantham Supermarket Hub</h2>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">
+              Visit our spacious, air-conditioned supermarket with dedicated sections for Groceries, Gifts, Kids' Toys, Covering Bags, Cosmetics, and Kitchen Utensils.
+            </p>
+
+            <ul class="store-meta-list">
+              <li class="store-meta-item">
+                <div class="store-meta-icon">📍</div>
+                <div>
+                  <strong>Store Address:</strong>
+                  <p style="color: var(--text-main); font-size: 0.95rem; font-weight:700;">
+                    6/134, North Street, Nachiyar Koil, Kumbakonam - 612602
+                  </p>
+                </div>
+              </li>
+
+              <li class="store-meta-item">
+                <div class="store-meta-icon">⏰</div>
+                <div>
+                  <strong>Store Timings:</strong>
+                  <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    Monday to Sunday: 7:00 AM – 10:00 PM (Open all 365 days)
+                  </p>
+                </div>
+              </li>
+
+              <li class="store-meta-item">
+                <div class="store-meta-icon">📞</div>
+                <div>
+                  <strong>Customer Care & Home Delivery:</strong>
+                  <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    Call: <a href="tel:+919876543210" style="color:var(--primary); font-weight:700;">+91 98765 43210</a> | 
+                    WhatsApp: <a href="https://wa.me/919876543210" target="_blank" style="color:var(--primary); font-weight:700;">+91 98765 43210</a>
+                  </p>
+                </div>
+              </li>
+
+              <li class="store-meta-item">
+                <div class="store-meta-icon">✉️</div>
+                <div>
+                  <strong>Email:</strong>
+                  <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    support@ananthamsupermarket.com
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Store Map / Service Radius Visual -->
+          <div class="store-map-card">
+            <div class="map-placeholder">
+              <span style="font-size: 3rem; margin-bottom: 0.5rem;">📍🛵</span>
+              <h3 style="color:#fff; font-size: 1.4rem;">Nachiyar Koil & Kumbakonam Zone</h3>
+              <p style="font-size: 0.88rem; color: #fff1f2; margin-top: 0.4rem; max-width: 340px;">
+                Serving all residences, streets, and areas around Nachiyar Koil & Kumbakonam with superfast express home delivery.
+              </p>
+              <div style="margin-top: 1rem; background: rgba(0,0,0,0.25); padding: 0.5rem 1.25rem; border-radius: var(--radius-full); font-size: 0.85rem; font-weight: 700;">
+                ⚡ Average Delivery Time: 30 - 60 Minutes (Pincode: 612602)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom: 1.25rem;">
+            <img src="images/anantham_logo.png" alt="Anantham Supermarket Logo" style="height: 56px; background: #fff; padding: 4px 12px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+          </div>
+          <p style="line-height: 1.6; margin-bottom: 1.25rem; max-width: 320px;">
+            Your favorite community store for fresh groceries, toys, celebration gifts, covering bags, fancy items & household essentials.
+          </p>
+          <div style="display: flex; gap: 0.75rem;">
+            <span style="background:#1e293b; padding:0.5rem 0.75rem; border-radius:8px; font-size:0.8rem; color:#fff;">🌿 Pure Quality</span>
+            <span style="background:#1e293b; padding:0.5rem 0.75rem; border-radius:8px; font-size:0.8rem; color:#fff;">⚡ 2h Delivery</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Departments</h4>
+          <ul class="footer-links">
+            <li><a href="#productsSection" onclick="filterByCategory('grocery')">Grocery & Staples</a></li>
+            <li><a href="#productsSection" onclick="filterByCategory('gifts')">Gifts & Hampers</a></li>
+            <li><a href="#productsSection" onclick="filterByCategory('toys')">Kids' Toys & Games</a></li>
+            <li><a href="#productsSection" onclick="filterByCategory('fancy')">Fancy & Cosmetics</a></li>
+            <li><a href="#productsSection" onclick="filterByCategory('bags')">Covering Bags</a></li>
+            <li><a href="#productsSection" onclick="filterByCategory('households')">Household Appliances</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#deliveryCheckSection">Delivery Checker</a></li>
+            <li><a href="#storeLocation">Store Timings & Address</a></li>
+            <li><a href="https://wa.me/919876543210" target="_blank">WhatsApp Hotline</a></li>
+            <li><a href="#productsSection">Today's Deals</a></li>
+            <li><a href="javascript:void(0)" onclick="openCartDrawer()">View Basket</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Order & Delivery Hotline</h4>
+          <p style="margin-bottom: 1rem;">Have a bulk or custom gift inquiry? Reach us directly:</p>
+          <div style="font-size: 1.2rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">
+            +91 98765 43210
+          </div>
+          <p style="font-size: 0.8rem; color: #64748b;">Currently accepting Cash on Delivery orders.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Anantham Supermarket (Asm). All rights reserved.</div>
+        <div style="display: flex; gap: 1rem;">
+          <span>🔒 Safe & Secure Checkout</span>
+          <span>⚡ Local Neighborhood Store</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART SLIDEOUT DRAWER -->
+  <div class="cart-drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Basket Drawer">
+    <div class="cart-header">
+      <h3>
+        <span>🛒</span>
+        <span>My Basket</span>
+        <span class="cart-counter" style="margin-left: 0.5rem;">0</span>
+      </h3>
+      <button class="btn-close-drawer" id="btnCartClose" aria-label="Close Basket">✕</button>
+    </div>
+
+    <!-- Free Delivery Notice -->
+    <div id="freeShippingBar" style="background: #fff1f2; padding: 0.65rem 1.5rem; font-size: 0.85rem; text-align: center; border-bottom: 1px solid var(--border-red);">
+      Add ₹499 for <strong>FREE Local Delivery</strong>
+    </div>
+
+    <!-- Cart Items Body -->
+    <div class="cart-body" id="cartDrawerBody">
+      <!-- Items rendered dynamically -->
+    </div>
+
+    <!-- Cart Footer & Actions -->
+    <div class="cart-footer">
+      <div class="cart-summary-line">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="cart-summary-line">
+        <span>Local Delivery</span>
+        <span id="cartDelivery">₹0</span>
+      </div>
+      <div class="cart-total-line">
+        <span>Total Payable</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+
+      <div class="cart-actions">
+        <button class="btn-checkout-primary" id="btnCheckout">
+          <span>Proceed to Checkout ➔</span>
+        </button>
+        <button class="btn-checkout-whatsapp" id="btnWhatsAppOrder">
+          <span>💬 Order via WhatsApp Directly</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT & PAYMENT MODAL -->
+  <div class="modal-backdrop" id="checkoutBackdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="color:var(--primary);">🛍️ Complete Your Order</h3>
+        <button class="btn-close-drawer" id="btnCloseCheckout" aria-label="Close Checkout">✕</button>
+      </div>
+
+      <form id="checkoutForm">
+        <div class="modal-body">
+          <div style="background: var(--primary-soft); padding: 0.85rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border-red);">
+            <span style="font-weight: 700; color: var(--primary-dark); font-size: 0.95rem;">Order Total:</span>
+            <strong id="checkoutOrderTotal" style="font-size: 1.35rem; color: var(--primary-dark);">₹0</strong>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="custName">Full Name *</label>
+            <input type="text" id="custName" class="form-input" placeholder="e.g. Ramesh Kumar" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="custPhone">Mobile / WhatsApp Number *</label>
+            <input type="tel" id="custPhone" class="form-input" placeholder="e.g. 9876543210" maxlength="10" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="custPincode">Delivery Pincode (e.g. 612602) *</label>
+            <input type="text" id="custPincode" class="form-input" placeholder="612602" value="612602" maxlength="6" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="custAddress">Full Delivery Address (Street & Landmark) *</label>
+            <textarea id="custAddress" class="form-input" rows="2" placeholder="e.g. Door No. 12, North Street, Nachiyar Koil" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Payment Method</label>
+            <div class="payment-methods-grid">
+              <!-- Online payment (Razorpay) is built but switched off for now - see
+                   the "Online payments" section in README.md to turn it back on. -->
+              <div class="payment-option-card selected" data-method="cod" style="grid-column: 1 / -1;">
+                <input type="radio" name="paymentMethod" value="cod" checked>
+                <div class="payment-option-icon">💵</div>
+                <div class="payment-option-title">Cash on Delivery</div>
+                <div class="payment-option-desc">Pay the delivery agent when your order arrives</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Online Payment Info - hidden while only Cash on Delivery is offered.
+               app.js shows this automatically if/when an "upi" payment option is
+               re-added to the grid above. -->
+          <div id="upiDetailsBox" class="upi-details-box" style="display:none;">
+            <strong style="color: var(--primary); font-size: 0.95rem; display: block;">🔒 Secure Payment via Razorpay</strong>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-top:0.4rem;">
+              Click <strong>"Place Order"</strong> below to open a secure payment window. Pay with any UPI app (Google Pay, PhonePe, Paytm), debit/credit card, or netbanking. Your order is only confirmed after payment is verified - nothing is charged if you close the payment window.
+            </p>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" style="color: var(--text-main); border-color: var(--border);" onclick="closeCheckoutModal()">Cancel</button>
+          <button type="submit" id="btnPlaceOrder" class="btn-primary" style="background:var(--primary); color:#fff;">Confirm & Place Order ➔</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATION / LOGIN FIRST MODAL -->
+  <div class="modal-backdrop" id="authBackdrop">
+    <div class="modal-card" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3 id="authModalTitle" style="color:var(--primary); display:flex; align-items:center; gap:0.5rem;">
+          <img src="images/anantham_logo.png" style="height:34px; vertical-align:middle;">
+          <span>Account Login</span>
+        </h3>
+        <button class="btn-close-drawer" id="btnCloseAuth">✕</button>
+      </div>
+      <form id="loginForm">
+        <div class="modal-body">
+          <div style="background:var(--primary-soft); border:1px solid var(--border-red); border-radius:8px; padding:0.85rem 1rem; margin-bottom:1.25rem;">
+            <p style="font-size:0.85rem; color:var(--primary-dark); font-weight:700; line-height:1.4;">
+              ✨ Welcome to Anantham Supermarket!
+            </p>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.25rem;">
+              Log in with your mobile number and password to shop and track orders.
+            </p>
+          </div>
+
+          <div class="form-group" id="authNameGroup" style="display:none;">
+            <label class="form-label" for="authName">Full Name *</label>
+            <input type="text" id="authName" class="form-input" placeholder="e.g. Swetha Mathavan or Ramesh Kumar">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="authMobile">10-Digit Mobile Number *</label>
+            <input type="tel" id="authMobile" class="form-input" placeholder="e.g. 9876543210" maxlength="10" pattern="[0-9]{10}" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="authPassword">Password *</label>
+            <input type="password" id="authPassword" class="form-input" placeholder="At least 8 characters" minlength="8" autocomplete="current-password" required>
+          </div>
+
+          <div class="form-group" id="authAddressGroup" style="display:none;">
+            <label class="form-label" for="authAddress">Delivery Address (Optional)</label>
+            <input type="text" id="authAddress" class="form-input" placeholder="Door No, Street Name, Landmark">
+          </div>
+
+          <p style="font-size:0.85rem; margin-top:0.75rem;">
+            <span id="authToggleText">New to Anantham Supermarket?</span>
+            <a href="#" id="authToggleLink" style="color:var(--primary); font-weight:700;">Create an account</a>
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" style="color:var(--text-main); border-color:var(--border);" onclick="closeAuthModal()">Browse as Guest</button>
+          <button type="submit" id="authSubmitBtn" class="btn-primary" style="background:var(--primary); color:#fff;">Log In ➔</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN PORTAL MODAL -->
+  <div class="modal-backdrop" id="adminBackdrop">
+    <div class="admin-modal-card">
+      <div class="admin-header">
+        <h3 style="display:flex; align-items:center; gap:0.75rem;">
+          <img src="images/anantham_logo.png" alt="Anantham Supermarket" style="height:36px; background:#fff; padding:3px 8px; border-radius:6px;">
+          <span>Store Administration Portal</span>
+        </h3>
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <button onclick="handleLogout()" style="background:#dc2626; color:#fff; font-size:0.8rem; padding:0.35rem 0.75rem; border-radius:4px; font-weight:700;">Logout</button>
+          <button class="btn-close-drawer" id="btnCloseAdmin" style="color:#fff;">✕</button>
+        </div>
+      </div>
+
+      <nav class="admin-tabs-nav">
+        <button class="admin-tab-btn active" data-tab="tabAdminProducts">📦 Products Management</button>
+        <button class="admin-tab-btn" data-tab="tabAdminOrders">📋 Customer Orders</button>
+        <button class="admin-tab-btn" data-tab="tabAdminStats">📊 Analytics & Overview</button>
+        <button class="admin-tab-btn" data-tab="tabAdminReports">📈 Sales Reports</button>
+        <button class="admin-tab-btn" data-tab="tabAdminCustomers">👥 Customers</button>
+        <button class="admin-tab-btn" data-tab="tabAdminLogins">🔐 Sign-in Log</button>
+      </nav>
+
+      <div class="admin-body">
+        <!-- Tab 1: Products Management -->
+        <div id="tabAdminProducts" class="admin-tab-content" style="display:block;">
+          <div class="admin-action-bar">
+            <div>
+              <h4 style="font-size:1.2rem; color:var(--text-main);">Store Inventory Catalog</h4>
+              <p style="font-size:0.82rem; color:var(--text-muted);">Add new products with realistic images, adjust prices, edit descriptions or delete items.</p>
+            </div>
+            <div style="display:flex; gap:0.6rem;">
+              <button class="btn-secondary" style="border-color:var(--border); color:var(--text-main); font-size:0.85rem; padding:0.5rem 1rem;" onclick="resetDefaultProducts()">
+                🔄 Restore Defaults
+              </button>
+              <button class="btn-add-product" id="btnOpenAddProduct">
+                <span>➕</span> Add New Product
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>S.No</th>
+                  <th>Product Details</th>
+                  <th>Department</th>
+                  <th>Price / MRP</th>
+                  <th>Badge</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTableBody">
+                <!-- Products loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Customer Orders -->
+        <div id="tabAdminOrders" class="admin-tab-content" style="display:none;">
+          <div class="admin-action-bar">
+            <div>
+              <h4 style="font-size:1.2rem; color:var(--text-main);">Customer Order Requests</h4>
+              <p style="font-size:0.82rem; color:var(--text-muted);">Track customer orders in real-time, view contact info, and update order status.</p>
+            </div>
+          </div>
+          <div id="adminOrdersList">
+            <!-- Orders dynamically listed -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Store Analytics -->
+        <div id="tabAdminStats" class="admin-tab-content" style="display:none;">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem; margin-bottom:2rem;">
+            <div style="background:#fff; border-radius:12px; padding:1.5rem; border:1.5px solid var(--border); box-shadow:var(--shadow-sm);">
+              <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Total Order Revenue</span>
+              <h2 id="adminStatRevenue" style="font-size:2rem; color:var(--primary); margin-top:0.35rem;">₹0</h2>
+            </div>
+            <div style="background:#fff; border-radius:12px; padding:1.5rem; border:1.5px solid var(--border); box-shadow:var(--shadow-sm);">
+              <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Total Orders Processed</span>
+              <h2 id="adminStatOrders" style="font-size:2rem; color:var(--text-main); margin-top:0.35rem;">0</h2>
+            </div>
+            <div style="background:#fff; border-radius:12px; padding:1.5rem; border:1.5px solid var(--border); box-shadow:var(--shadow-sm);">
+              <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Active Inventory Items</span>
+              <h2 id="adminStatProducts" style="font-size:2rem; color:var(--primary); margin-top:0.35rem;">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Customers (details + order stats + last sign-in) -->
+        <div id="tabAdminCustomers" class="admin-tab-content" style="display:none;">
+          <div class="admin-action-bar">
+            <div>
+              <h4 style="font-size:1.2rem; color:var(--text-main);">Registered Customers</h4>
+              <p style="font-size:0.82rem; color:var(--text-muted);">Contact details, order history totals and last sign-in for every account.</p>
+            </div>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Customer</th><th>Mobile</th><th>Address</th><th>Registered</th><th>Last Sign-in</th><th>Logins</th><th>Orders</th><th>Total Spent</th></tr>
+              </thead>
+              <tbody id="adminCustomersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 6: Sign-in Log -->
+        <div id="tabAdminLogins" class="admin-tab-content" style="display:none;">
+          <div class="admin-action-bar">
+            <div>
+              <h4 style="font-size:1.2rem; color:var(--text-main);">Sign-in Activity</h4>
+              <p style="font-size:0.82rem; color:var(--text-muted);">Every registration, sign-in, failed attempt and sign-out (latest 200).</p>
+            </div>
+            <select id="loginEventFilter" style="padding:0.45rem 0.7rem; border-radius:6px; border:1px solid #cbd5e1;">
+              <option value="">All events</option>
+              <option value="login">Sign-ins</option>
+              <option value="failed_login">Failed attempts</option>
+              <option value="register">Registrations</option>
+              <option value="logout">Sign-outs</option>
+            </select>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr><th>When</th><th>Event</th><th>Customer</th><th>Mobile</th><th>IP</th><th>Device</th></tr>
+              </thead>
+              <tbody id="adminLoginsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: Sales Reports (monthly report, top products, market basket) -->
+        <div id="tabAdminReports" class="admin-tab-content" style="display:none;">
+          <div class="admin-action-bar">
+            <div>
+              <h4 style="font-size:1.2rem; color:var(--text-main);">Monthly Sales Report</h4>
+              <p style="font-size:0.82rem; color:var(--text-muted);">Revenue, frequently purchased products, and which items customers tend to buy together.</p>
+            </div>
+            <div style="display:flex; gap:0.6rem; align-items:center;">
+              <input type="month" id="reportMonthInput" class="form-input" style="padding:0.5rem 0.75rem; width:auto;">
+              <button class="btn-add-product" id="btnLoadReport">🔄 Load Report</button>
+            </div>
+          </div>
+
+          <!-- Monthly summary cards -->
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem; margin-bottom:1.75rem;">
+            <div style="background:#fff; border-radius:12px; padding:1.25rem; border:1.5px solid var(--border); box-shadow:var(--shadow-sm);">
+              <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Revenue This Month</span>
+              <h2 id="repRevenue" style="font-size:1.75rem; color:var(--primary); margin-top:0.3rem;">₹0</h2>
+              <span id="repRevenueGrowth" style="font-size:0.8rem; font-weight:700;"></span>
+            </div>
+            <div style="background:#fff; border-radius:12px; padding:1.25rem; border:1.5px solid var(--border); box-shadow:var(--shadow-sm);">
+              <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Orders This Month</span>
+              <h2 id="repOrders" style="font-size:1.75rem; color:var(--text-main); margin-top:0.3rem;">0</h2>
+            </div>
+            <div style="background:#fff; border-radius:12px; padding:1.25rem; border:1.5px solid var(--border); box-shadow:var(--shadow-sm);">
+              <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Avg Order Value</span>
+              <h2 id="repAvgOrder" style="font-size:1.75rem; color:var(--text-main); margin-top:0.3rem;">₹0</h2>
+            </div>
+          </div>
+
+          <!-- Revenue by day (simple CSS bar chart, no external library needed) -->
+          <div style="background:#fff; border-radius:12px; padding:1.5rem; border:1.5px solid var(--border); box-shadow:var(--shadow-sm); margin-bottom:1.75rem;">
+            <h4 style="font-size:1rem; color:var(--text-main); margin-bottom:1rem;">Daily Revenue Trend</h4>
+            <div id="repDailyChart" style="display:flex; flex-direction:column; gap:0.4rem;"></div>
+          </div>
+
+          <!-- Revenue by category -->
+          <div style="background:#fff; border-radius:12px; padding:1.5rem; border:1.5px solid var(--border); box-shadow:var(--shadow-sm); margin-bottom:1.75rem;">
+            <h4 style="font-size:1rem; color:var(--text-main); margin-bottom:1rem;">Revenue by Category</h4>
+            <div id="repCategoryChart" style="display:flex; flex-direction:column; gap:0.4rem;"></div>
+          </div>
+
+          <!-- Frequently purchased products -->
+          <div style="background:#fff; border-radius:12px; padding:1.5rem; border:1.5px solid var(--border); box-shadow:var(--shadow-sm); margin-bottom:1.75rem;">
+            <h4 style="font-size:1rem; color:var(--text-main); margin-bottom:0.25rem;">🔥 Frequently Purchased Products (All Time)</h4>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:1rem;">Ranked by total quantity sold across every order ever placed.</p>
+            <div class="admin-table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>#</th><th>Product</th><th>Units Sold</th><th>Orders Containing It</th><th>Revenue</th></tr>
+                </thead>
+                <tbody id="repTopProductsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Market basket analysis -->
+          <div style="background:#fff; border-radius:12px; padding:1.5rem; border:1.5px solid var(--border); box-shadow:var(--shadow-sm);">
+            <h4 style="font-size:1rem; color:var(--text-main); margin-bottom:0.25rem;">🛒 Market Basket Analysis — Often Bought Together</h4>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:1rem;">
+              <strong>Support</strong> = % of all orders containing both items · <strong>Confidence</strong> = chance a customer who buys the first also buys the second · <strong>Lift</strong> = how much more likely that is versus random chance (above 1 means a real pairing, not just two popular items).
+            </p>
+            <div class="admin-table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>Product Pair</th><th>Bought Together</th><th>Support</th><th>Confidence (A→B)</th><th>Lift</th></tr>
+                </thead>
+                <tbody id="repBasketBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT PRODUCT MODAL -->
+  <div class="modal-backdrop" id="productEditBackdrop" style="z-index: 350;">
+    <div class="modal-card" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3 id="productEditModalTitle" style="color:var(--primary);">➕ Add New Product</h3>
+        <button class="btn-close-drawer" id="btnCloseProductEdit">✕</button>
+      </div>
+      <form id="productForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="prodName">Product Title *</label>
+            <input type="text" id="prodName" class="form-input" placeholder="e.g. Pure Organic Wildflower Honey" required>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+            <div class="form-group">
+              <label class="form-label" for="prodCategory">Category / Department *</label>
+              <select id="prodCategory" class="form-input" required>
+                <option value="grocery">🍚 Grocery</option>
+                <option value="gifts">🎁 Gifts</option>
+                <option value="toys">🧸 Toys</option>
+                <option value="fancy">✨ Fancy Items</option>
+                <option value="bags">🎒 Covering Bags</option>
+                <option value="households">🧹 Households</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prodWeight">Weight / Unit</label>
+              <input type="text" id="prodWeight" class="form-input" placeholder="e.g. 500g Jar, 1 kg, Set of 2">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prodImage">Realistic Image URL</label>
+            <input type="url" id="prodImage" class="form-input" placeholder="https://images.unsplash.com/...">
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+            <div class="form-group">
+              <label class="form-label" for="prodPrice">Selling Price (₹) *</label>
+              <input type="number" id="prodPrice" class="form-input" placeholder="240" required min="1">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prodMrp">MRP (₹)</label>
+              <input type="number" id="prodMrp" class="form-input" placeholder="300">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prodBadge">Discount Badge Tag</label>
+            <input type="text" id="prodBadge" class="form-input" placeholder="e.g. 20% OFF, Bestseller, Pure Farm">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prodDesc">Product Description</label>
+            <textarea id="prodDesc" class="form-input" rows="2" placeholder="Short description of product features and quality"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" style="color:var(--text-main); border-color:var(--border);" onclick="closeProductEditModal()">Cancel</button>
+          <button type="submit" class="btn-primary" style="background:var(--primary); color:#fff;">Save Product ➔</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <div class="floating-actions">
+    <a href="https://wa.me/919876543210?text=Hi%20Anantham%20Supermarket!%20I%20have%20an%20inquiry%20regarding%20products%20and%20delivery." target="_blank" class="btn-floating-wa" title="Chat on WhatsApp" aria-label="WhatsApp Support">
+      <span>💬</span>
+    </a>
+  </div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function filterByCategory(cat) {
+      const filterPills = document.querySelectorAll('.filter-pill');
+      filterPills.forEach(p => {
+        if (p.getAttribute('data-cat') === cat) p.click();
+      });
+      document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
